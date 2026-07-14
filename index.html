@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orientación Ocupacional - Catálogo Interactivo</title>
+    <!-- Fuente moderna y elegante -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Paleta de Colores:
+           - Azul Oscuro: #0f2027 y #1f4068
+           - Dorado: #dfb15b y #b8860b
+           - Negro/Fondo Oscuro: #111116
+           - Blanco/Claro: #ffffff y #f4f6f9
+        */
+
+        /* Estilos Generales */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #111116; 
+            color: #f4f6f9; 
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        h2 {
+            border-bottom: 2px solid #dfb15b; 
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        p {
+            color: #d1d5db;
+        }
+
+        /* Encabezado / Header */
+        header {
+            background: linear-gradient(135deg, #0f2027, #1f4068); 
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 4px solid #dfb15b; 
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: #dfb15b; 
+            margin: 10px 0 25px 0;
+            font-weight: 600;
+        }
+
+        /* Menú de Navegación */
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 8px 16px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #dfb15b;
+            border-color: #dfb15b;
+            background-color: rgba(223, 177, 91, 0.1);
+        }
+
+        /* Caja de Resultados del Test (Dinámica) */
+        .resultado-box {
+            display: none;
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: #1f4068; 
+            border-left: 6px solid #dfb15b; 
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .resultado-box h2 {
+            color: #dfb15b;
+            border: none;
+        }
+
+        /* Secciones Principales */
+        section {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 40px;
+            background: #1a1a24; 
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+            border: 1px solid #2d2d3d;
+        }
+
+        /* Buscador y Filtros */
+        .buscador-container {
+            background: #111116;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid #2d2d3d;
+        }
+
+        .buscador-container label {
+            display: block;
+            font-weight: 600;
+            color: #dfb15b;
+            margin-bottom: 8px;
+        }
+
+        .input-busqueda {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #2d2d3d;
+            background-color: #1a1a24;
+            color: #ffffff;
+            border-radius: 6px;
+            font-size: 1em;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        .input-busqueda:focus {
+            outline: none;
+            border-color: #dfb15b;
+        }
+
+        .filtros-botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-filtro {
+            background-color: #1a1a24;
+            color: #ffffff;
+            border: 1px solid #2d2d3d;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-filtro:hover, .btn-filtro.activo {
+            background-color: #dfb15b;
+            color: #111116;
+            border-color: #dfb15b;
+        }
+
+        /* Estilos del Formulario (Test) */
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #dfb15b;
+        }
+
+        form input[type="text"], 
+        form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #2d2d3d;
+            background-color: #111116;
+            color: #ffffff;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        form input[type="text"]:focus, 
+        form select:focus {
+            outline: none;
+            border-color: #dfb15b;
+        }
+
+        .opcion-radio {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        form input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.3);
+            accent-color: #dfb15b;
+        }
+
+        button[type="button"] {
+            background-color: #dfb15b; 
+            color: #111116; 
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.1em;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button[type="button"]:hover {
+            background-color: #ffffff;
+            color: #111116;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Tarjetas de Carreras */
+        .carrera-card {
+            background: #111116;
+            border: 1px solid #2d2d3d;
+            border-top: 3px solid #dfb15b; 
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .carrera-card h3 {
+            margin-top: 0;
+            color: #dfb15b;
+            font-size: 1.3em;
+        }
+
+        .tag-tipo {
+            display: inline-block;
+            background-color: #1f4068;
+            color: #ffffff;
+            font-size: 0.8em;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .meta-info {
+            font-size: 0.9em;
+            color: #8a8a9e;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .meta-info span strong {
+            color: #ffffff;
+        }
+
+        .info-estudio {
+            background: #1a1a24;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 0.95em;
+            border-left: 3px solid #1f4068;
+        }
+
+        .info-estudio strong {
+            color: #dfb15b;
+        }
+
+        .info-estudio ul {
+            padding-left: 20px;
+            margin: 5px 0;
+        }
+
+        /* Sección Consejos por Grados */
+        .consejos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .consejos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .consejo-box {
+            background: #111116;
+            border: 1px solid #2d2d3d;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .consejo-box h3 {
+            color: #dfb15b;
+            margin-top: 0;
+            border-bottom: 1px solid #2d2d3d;
+            padding-bottom: 8px;
+        }
+
+        .consejo-box ul {
+            padding-left: 20px;
+        }
+
+        .consejo-box li {
+            margin-bottom: 12px;
+        }
+
+        /* Pie de Página */
+        footer {
+            background: #0a0a0f;
+            color: #ffffff;
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 4px solid #dfb15b;
+        }
+
+        footer h2 {
+            color: #dfb15b;
+            border: none;
+        }
+
+        footer p {
+            color: #8a8a9e;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado / Menú -->
+    <header id="inicio">
+        <h1>Orientación Ocupacional</h1>
+        <p>Tu puente hacia las Carreras Técnicas y Tecnológicas de mayor demanda</p>
+        <nav>
+            <ul>
+                <li><a href="#test">Hacer Test</a></li>
+                <li><a href="#carreras">Buscador de Carreras</a></li>
+                <li><a href="#consejos">Consejos 9° y 11°</a></li>
+                <li><a href="#contacto">Asesoría</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Caja de Resultados del Test (Dinámica) -->
+    <div id="resultado-test" class="resultado-box">
+        <h2 id="resultado-titulo">¡Tu Perfil Sugerido!</h2>
+        <p id="resultado-nombre" style="font-weight: bold; font-size: 1.2em; color: #ffffff;"></p>
+        <p id="resultado-texto"></p>
+        <div id="resultado-donde-estudiar" class="info-estudio"></div>
+        <br>
+        <a href="#carreras" style="color: #dfb15b; font-weight: bold; text-decoration: none;">➔ Ver catálogo completo de programas abajo</a>
+    </div>
+
+    <!-- Sección 1: Test de Orientación -->
+    <section id="test">
+        <h2>¿Qué ruta técnica o tecnológica se adapta a ti?</h2>
+        <p>Completa las preguntas para saber cuál de estas nuevas áreas encaja mejor con tus talentos:</p>
+        
+        <form id="vocationalForm">
+            <label for="nombre">Escribe tu nombre:</label>
+            <input type="text" id="nombre" placeholder="Ej. Hernán" required>
+
+            <p><strong>1. ¿Qué actividad te llama más la atención para trabajar en el día a día?</strong></p>
+            <div class="opcion-radio">
+                <input type="radio" id="act1" name="actividad" value="tecnologia" checked>
+                <label for="act1">Programar software, administrar bases de datos o configurar redes.</label>
+            </div>
+            <div class="opcion-radio">
+                <input type="radio" id="act2" name="actividad" value="salud">
+                <label for="act2">Asistir en enfermería, coordinar seguridad en el trabajo o laborar en clínicas.</label>
+            </div>
+            <div class="opcion-radio">
+                <input type="radio" id="act3" name="actividad" value="deportes">
+                <label for="act3">Entrenar personas, dirigir actividades físicas o gestionar proyectos deportivos.</label>
+            </div>
+            <div class="opcion-radio">
+                <input type="radio" id="act4" name="actividad" value="mercadeo">
+                <label for="act4">Crear campañas de ventas, marketing digital o analizar mercados de consumo.</label>
+            </div>
+            <div class="opcion-radio">
+                <input type="radio" id="act5" name="actividad" value="industrial">
+                <label for="act5">Armar circuitos, reparar motores, automatizar máquinas o trabajar con metalmecánica.</label>
+            </div>
+
+            <p><strong>2. ¿Qué tipo de ambiente prefieres para tu trabajo?</strong></p>
+            <select name="habilidad" id="habilidad">
+                <option value="oficina">Oficina tradicional o trabajo remoto (Administración / Tecnología / Mercadeo)</option>
+                <option value="campo">Espacios abiertos, canchas, gimnasios o aire libre (Deportes)</option>
+                <option value="clinica">Hospitales, laboratorios o atención al público (Salud)</option>
+                <option value="taller">Talleres, fábricas, líneas de ensamblaje o laboratorios técnicos (Mecánica / Mecatrónica)</option>
+            </select>
+
+            <button type="button" onclick="procesarTest()">Obtener mi Recomendación</button>
+        </form>
+    </section>
+
+    <!-- Sección 2: Catálogo Interactivo con Buscador y Filtros -->
+    <section id="carreras">
+        <h2>Catálogo Interactivo de Carreras</h2>
+        <p>Utiliza los filtros de categoría o el buscador en tiempo real para encontrar la carrera de tus sueños y conocer todo sobre ella.</p>
+        
+        <!-- Buscador -->
+        <div class="buscador-container">
+            <label for="buscarInput">🔍 Buscar por nombre o palabra clave (ej. motor, digital, ventas, software):</label>
+            <input type="text" id="buscarInput" class="input-busqueda" placeholder="Escribe para buscar..." oninput="filtrarCarreras()">
+            
+            <label>Filtrar por Categoría:</label>
+            <div class="filtros-botones">
+                <button class="btn-filtro activo" onclick="filtrarCategoria('todas', this)">Todas</button>
+                <button class="btn-filtro" onclick="filtrarCategoria('tecnología', this)">Tecnología</button>
+                <button class="btn-filtro" onclick="filtrarCategoria('administración', this)">Administración</button>
+                <button class="btn-filtro" onclick="filtrarCategoria('deportes', this)">Deportes</button>
+                <button class="btn-filtro" onclick="filtrarCategoria('salud', this)">Salud</button>
+                <button class="btn-filtro" onclick="filtrarCategoria('mercadeo', this)">Mercadeo</button>
+                <button class="btn-filtro" onclick="filtrarCategoria('mecatrónica', this)">Mecatrónica</button>
+                <button class="btn-filtro" onclick="filtrarCategoria('mecánica', this)">Mecánica</button>
+            </div>
+        </div>
+
+        <!-- Contenedor de Carreras -->
+        <div id="listaCarreras">
+            
+            <!-- 1. TECNOLÓGICAS -->
+            <div class="carrera-card" data-categoria="tecnología">
+                <span class="tag-tipo">Tecnología</span>
+                <h3>Tecnología en Análisis y Desarrollo de Software (ADSO)</h3>
+                <div class="meta-info">
+                    <span>⏱️ Duración: <strong>2.5 Años</strong></span>
+                    <span>📈 Demanda laboral: <strong>Muy Alta</strong></span>
+                </div>
+                <p><strong>¿De qué trata?</strong> Aprenderás a estructurar bases de datos, programar aplicaciones y diseñar la interfaz de usuario en plataformas web y móviles.</p>
+                <p><strong>Perfil del Egresado:</strong> Podrás trabajar como programador frontend/backend, analista de pruebas de software (QA), administrador de bases de datos o gestor de proyectos tecnológicos de manera remota o presencial.</p>
+                <p><strong>Materias Clave:</strong> Lógica de Programación, Estructuras de Datos, Metodologías Ágiles (Scrum), SQL Server, JavaScript y Python.</p>
+                <div class="info-estudio">
+                    <strong>🟢 Formación en el SENA:</strong> Tecnólogo ADSO (Fase lectiva y práctica remunerada).<br>
+                    <strong>🎓 En Universidades/Institutos:</strong> Politécnico Grancolombiano, Uniminuto o Fundación Universitaria San José.
+                </div>
+            </div>
+
+            <!-- 2. ADMINISTRATIVAS -->
+            <div class="carrera-card" data-categoria="administración">
+                <span class="tag-tipo">Administración</span>
+                <h3>Tecnología en Gestión Empresarial / Administrativa</h3>
+                <div class="meta-info">
+                    <span>⏱️ Duración: <strong>2 a 3 Años</strong></span>
+                    <span>📈 Demanda laboral: <strong>Alta</strong></span>
+                </div>
+                <p><strong>¿De qué trata?</strong> Consiste en la planeación, organización y control de los recursos humanos, físicos y financieros dentro de cualquier tipo de organización.</p>
+                <p><strong>Perfil del Egresado:</strong> Serás el apoyo directo de gerencias, supervisor de operaciones de oficina, asistente de recursos humanos o gestor de tu propia empresa.</p>
+                <p><strong>Materias Clave:</strong> Fundamentos de Administración, Contabilidad General, Gestión de Talento Humano, Economía y Legislación Laboral Colombiana.</p>
+                <div class="info-estudio">
+                    <strong>🟢 Formación en el SENA:</strong> Tecnólogo en Gestión Empresarial o Técnico en Asistencia Administrativa.<br>
+                    <strong>🎓 En Universidades/Institutos:</strong> Politécnico JIC, Institución Universitaria Escolme o Esumer.
+                </div>
+            </div>
+
+            <!-- 3. DEPORTES -->
+            <div class="carrera-card" data-categoria="deportes">
+                <span class="tag-tipo">Deportes</span>
+                <h3>Tecnología en Actividad Física y Entrenamiento Deportivo</h3>
+                <div class="meta-info">
+                    <span>⏱️ Duración: <strong>2 Años</strong></span>
+                    <span>📈 Demanda laboral: <strong>Media-Alta</strong></span>
+                </div>
+                <p><strong>¿De qué trata?</strong> Se encarga de planificar rutinas físicas, acondicionamiento atlético, entrenamiento táctico en diferentes disciplinas y fomento de hábitos de vida saludable.</p>
+                <p><strong>Perfil del Egresado:</strong> Entrenador personal, instructor de gimnasio, monitor de escuelas deportivas infantiles o coordinador de eventos de recreación comunitaria.</p>
+                <p><strong>Materias Clave:</strong> Anatomía y Fisiología, Biomecánica Básica, Teoría del Entrenamiento, Primeros Auxilios y Nutrición Deportiva.</p>
+                <div class="info-estudio">
+                    <strong>🟢 Formación en el SENA:</strong> Tecnólogo en Actividad Física o Tecnólogo en Entrenamiento Deportivo.<br>
+                    <strong>🎓 En Universidades/Institutos:</strong> Politécnico Jaime Isaza Cadavid, Uniminuto.
+                </div>
+            </div>
+
+            <!-- 4. SALUD -->
+            <div class="carrera-card" data-categoria="salud">
+                <span class="tag-tipo">Salud</span>
+                <h3>Tecnología en Gestión de la Seguridad y Salud en el Trabajo (SST)</h3>
+                <div class="meta-info">
+                    <span>⏱️ Duración: <strong>2.5 Años</strong></span>
+                    <span>📈 Demanda laboral: <strong>Alta (Obligatoria por Ley)</strong></span>
+                </div>
+                <p><strong>¿De qué trata?</strong> Consiste en diseñar sistemas de prevención de accidentes laborales, evaluar riesgos físicos en puestos de trabajo e implementar simulacros y políticas de salud preventiva.</p>
+                <p><strong>Perfil del Egresado:</strong> Inspector de seguridad industrial, analista de riesgos, coordinador de programas de salud ocupacional de medianas y grandes empresas en Colombia.</p>
+                <p><strong>Materias Clave:</strong> Factores de Riesgo, Medicina del Trabajo, Normatividad Legal en SST, Higiene Industrial y Prevención de Incendios.</p>
+                <div class="info-estudio">
+                    <strong>🟢 Formación en el SENA:</strong> Tecnólogo en Gestión de la Seguridad y Salud en el Trabajo.<br>
+                    <strong>🎓 En Universidades/Institutos:</strong> Politécnico Grancolombiano, Corporación Universitaria Uniminuto.
+                </div>
+            </div>
+
+            <!-- 5. MERCADEO -->
+            <div class="carrera-card" data-categoria="mercadeo">
+                <span class="tag-tipo">Mercadeo</span>
+                <h3>Tecnología en Gestión de Mercados y Marketing Digital</h3>
+                <div class="meta-info">
+                    <span>⏱️ Duración: <strong>2 Años</strong></span>
+                    <span>📈 Demanda laboral: <strong>Alta</strong></span>
+                </div>
+                <p><strong>¿De qué trata?</strong> Combina el análisis del consumidor con la creación de campañas publicitarias digitales, posicionamiento de marcas en internet y planes de ventas presenciales.</p>
+                <p><strong>Perfil del Egresado:</strong> Community manager, analista de mercados, supervisor de ventas, gestor de pauta digital en redes o director de desarrollo de marca.</p>
+                <p><strong>Materias Clave:</strong> Comportamiento del Consumidor, Canales de Distribución, Publicidad Digital, SEO/SEM y Estrategias de Negociación.</p>
+                <div class="info-estudio">
+                    <strong>🟢 Formación en el SENA:</strong> Tecnólogo en Gestión de Mercados o Técnico en Servicios Comerciales.<br>
+                    <strong>🎓 En Universidades/Institutos:</strong> Institución Universitaria Salazar y Herrera, Corporación Universitaria Escolme.
+                </div>
+            </div>
+
+            <!-- 6. MECATRÓNICA -->
+            <div class="carrera-card" data-categoria="mecatrónica">
+                <span class="tag-tipo">Mecatrónica</span>
+                <h3>Tecnología en Automatización Industrial y Mecatrónica</h3>
+                <div class="meta-info">
+                    <span>⏱️ Duración: <strong>3 Años</strong></span>
+                    <span>📈 Demanda laboral: <strong>Alta (Industrial)</strong></span>
+                </div>
+                <p><strong>¿De qué trata?</strong> Integra conocimientos de mecánica, electrónica y desarrollo de software para programar brazos robóticos, sensores de temperatura o líneas automáticas en plantas de producción.</p>
+                <p><strong>Perfil del Egresado:</strong> Supervisor de mantenimiento electrónico, programador de PLCs, técnico instalador de automatismos robóticos o reparador de maquinaria de alta tecnología.</p>
+                <p><strong>Materias Clave:</strong> Circuitos Eléctricos, Programación de Controladores (PLC), Neumática e Hidráulica, Robótica Básica y Microcontroladores.</p>
+                <div class="info-estudio">
+                    <strong>🟢 Formación en el SENA:</strong> Tecnólogo en Automatización Industrial o Tecnólogo en Diseño e Integración de Automatismos Mecatrónicos.<br>
+                    <strong>🎓 En Universidades/Institutos:</strong> ITM (Instituto Tecnológico Metropolitano), Universidad ECCI.
+                </div>
+            </div>
+
+            <!-- 7. MECÁNICA -->
+            <div class="carrera-card" data-categoria="mecánica">
+                <span class="tag-tipo">Mecánica</span>
+                <h3>Tecnología en Mantenimiento de Motores y Mecánica Industrial</h3>
+                <div class="meta-info">
+                    <span>⏱️ Duración: <strong>2 Años</strong></span>
+                    <span>📈 Demanda laboral: <strong>Alta</strong></span>
+                </div>
+                <p><strong>¿De qué trata?</strong> Enfoque directo en el diagnóstico preventivo y correctivo de motores de gasolina y diésel, transmisiones hidráulicas y maquinaria estacionaria pesada.</p>
+                <p><strong>Perfil del Egresado:</strong> Jefe de taller de mecánica automotriz, inspector de mantenimiento en flotas de transporte terrestre, soldador calificado o diagnosticador de fallas de inyección electrónica.</p>
+                <p><strong>Materias Clave:</strong> Termodinámica, Ajuste Mecánico, Motores de Combustión Externa e Interna, Sistemas de Transmisión y Soldadura.</p>
+                <div class="info-estudio">
+                    <strong>🟢 Formación en el SENA:</strong> Tecnólogo en Mantenimiento de Motores de Combustión Interna o Mantenimiento Mecánico Industrial.<br>
+                    <strong>🎓 En Universidades/Institutos:</strong> Universidad ECCI, ITM.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 3: Consejos Clave para 9° y 11° -->
+    <section id="consejos">
+        <h2>Consejo Vocacional por Grados Escolares</h2>
+        <p>Tu momento en el colegio define tus siguientes pasos. Elige tu guía según tu grado actual:</p>
+        
+        <div class="consejos-grid">
+            <!-- Columna Noveno -->
+            <div class="consejo-box">
+                <h3>Estudiantes de Noveno (9°)</h3>
+                <p>Estás en el punto perfecto para planificar. Aprovecha estos consejos:</p>
+                <ul>
+                    <li><strong>Elige bien tu Media Técnica:</strong> Si tu colegio tiene convenio de articulación con el SENA u otra institución técnica, inscríbete en el área que te llame la atención (Sistemas, Contabilidad, etc.). ¡Saldrás con doble titulación!</li>
+                    <li><strong>Descubre tus gustos:</strong> No necesitas decidir tu carrera de por vida hoy, pero sí identificar si prefieres las computadoras, los números, el trato con la gente o el arte.</li>
+                    <li><strong>Fortalece tus bases:</strong> Las matemáticas básicas y la comprensión de lectura te abrirán las puertas en cualquier examen o prueba futura.</li>
+                </ul>
+            </div>
+
+            <!-- Columna Undécimo -->
+            <div class="consejo-box">
+                <h3>Estudiantes de Undécimo (11°)</h3>
+                <p>Estás a un paso de graduarte. Enfócate en tomar acción:</p>
+                <ul>
+                    <li><strong>Prepárate para la Prueba Saber 11 (ICFES):</strong> Un buen puntaje te ayuda a ingresar a universidades públicas de alta calidad o a aplicar a becas y subsidios locales.</li>
+                    <li><strong>Aprovecha el SENA:</strong> Las convocatorias presenciales y virtuales son gratuitas. Un programa técnico o tecnólogo te dará experiencia laboral rápida a través de la etapa práctica.</li>
+                    <li><strong>Investiga la Cadena de Formación:</strong> Recuerda que puedes estudiar un tecnólogo en el SENA y luego homologar materias en una universidad para obtener tu título profesional en menos tiempo y gastando mucho menos.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer id="contacto">
+        <h2>¿Quieres hablar con un asesor?</h2>
+        <p>Escríbenos para guiarte en tu proceso de inscripción en el SENA o universidades:</p>
+        <p style="color: #dfb15b; font-weight: bold; font-size: 1.1em;">contacto@orientacionprofesional.com</p>
+        <br>
+        <p>&copy; 2026 Plataforma de Orientación Profesional. Diseñado con orgullo para el éxito estudiantil colombiano.</p>
+    </footer>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        // Variables globales para el buscador
+        let categoriaActual = 'todas';
+
+        // Función para filtrar por categorías (Botones)
+        function filtrarCategoria(categoria, boton) {
+            categoriaActual = categoria.toLowerCase();
+            
+            // Cambiar clase activa en los botones
+            const botones = document.querySelectorAll('.btn-filtro');
+            botones.forEach(btn => btn.classList.remove('activo'));
+            boton.classList.add('activo');
+            
+            // Ejecutar el filtrado general
+            filtrarCarreras();
+        }
+
+        // Función de filtrado por buscador y categoría
+        function filtrarCarreras() {
+            const inputVal = document.getElementById('buscarInput').value.toLowerCase();
+            const tarjetas = document.querySelectorAll('.carrera-card');
+            
+            tarjetas.forEach(tarjeta => {
+                const categoriaTarjeta = tarjeta.getAttribute('data-categoria').toLowerCase();
+                const textoTarjeta = tarjeta.innerText.toLowerCase();
+                
+                // Evaluar si coincide con la categoría seleccionada
+                const coincideCategoria = (categoriaActual === 'todas' || categoriaTarjeta === categoriaActual);
+                
+                // Evaluar si coincide con el texto escrito
+                const coincideTexto = textoTarjeta.includes(inputVal);
+                
+                // Mostrar u ocultar la tarjeta según los dos criterios anteriores
+                if (coincideCategoria && coincideTexto) {
+                    tarjeta.style.display = "block";
+                } else {
+                    tarjeta.style.display = "none";
+                }
+            });
+        }
+
+        // Lógica del Test de Orientación
+        function procesarTest() {
+            const nombreInput = document.getElementById('nombre').value;
+            const nombre = nombreInput ? nombreInput : "Estudiante";
+            
+            const actividad = document.querySelector('input[name="actividad"]:checked').value;
+
+            const resultadoBox = document.getElementById('resultado-test');
+            const tituloRes = document.getElementById('resultado-titulo');
+            const nombreRes = document.getElementById('resultado-nombre');
+            const textoRes = document.getElementById('resultado-texto');
+            const dondeRes = document.getElementById('resultado-donde-estudiar');
+
+            let recomendacionTitulo = "";
+            let recomendacionTexto = "";
+            let opcionesEstudio = "";
+
+            if (actividad === "tecnologia") {
+                recomendacionTitulo = "💻 Área Tecnológica (Desarrollo y Redes)";
+                recomendacionTexto = "Te orientas a la lógica, la programación y los sistemas. Es uno de los sectores con mayor empleo y flexibilidad del país.";
+                opcionesEstudio = `
+                    <strong>Opciones recomendadas para ti:</strong><br>
+                    • <strong>SENA:</strong> Tecnólogo en Análisis y Desarrollo de Software (ADSO).<br>
+                    • <strong>Institutos/Universidades:</strong> Tecnología en Desarrollo de Software (Politécnico Grancolombiano).
+                `;
+            } else if (actividad === "salud") {
+                recomendacionTitulo = "🩺 Área de Salud y Seguridad Ocupacional";
+                recomendacionTexto = "Te gusta cuidar de los demás y velar por el bienestar físico y mental de las personas en ambientes laborales o clínicos.";
+                opcionesEstudio = `
+                    <strong>Opciones recomendadas para ti:</strong><br>
+                    • <strong>SENA:</strong> Tecnólogo en Gestión de la Seguridad y Salud en el Trabajo (SST).<br>
+                    • <strong>Institutos/Universidades:</strong> Tecnología en Seguridad y Salud en el Trabajo o Regencia de Farmacia.
+                `;
+            } else if (actividad === "deportes") {
+                recomendacionTitulo = "⚽ Área de Deportes y Actividad Física";
+                recomendacionTexto = "Lo tuyo es el movimiento, el entrenamiento deportivo, el liderazgo de grupos de atletas y el fomento de estilos de vida saludables.";
+                opcionesEstudio = `
+                    <strong>Opciones recomendadas para ti:</strong><br>
+                    • <strong>SENA:</strong> Tecnólogo en Entrenamiento Deportivo o Tecnólogo en Actividad Física.<br>
+                    • <strong>Institutos/Universidades:</strong> Tecnología en Deportes.
+                `;
+            } else if (actividad === "mercadeo") {
+                recomendacionTitulo = "📈 Área de Mercadeo y Ventas";
+                recomendacionTexto = "Tienes gran potencial comercial. Te atrae el análisis de la mente del consumidor, el marketing digital y las estrategias creativas de ventas.";
+                opcionesEstudio = `
+                    <strong>Opciones recomendadas para ti:</strong><br>
+                    • <strong>SENA:</strong> Tecnólogo en Gestión de Mercados o Técnico en Ventas.<br>
+                    • <strong>Institutos/Universidades:</strong> Tecnología en Mercadeo y Ventas.
+                `;
+            } else {
+                recomendacionTitulo = "⚙️ Área Industrial (Mecánica y Mecatrónica)";
+                recomendacionTexto = "Tienes una excelente habilidad técnica y espacial. Te apasiona armar, programar, diagnosticar o reparar maquinaria pesada, motores o automatismos electrónicos.";
+                opcionesEstudio = `
+                    <strong>Opciones recomendadas para ti:</strong><br>
+                    • <strong>SENA:</strong> Tecnólogo en Automatización Industrial o Tecnólogo en Mantenimiento de Motores de Combustión Interna.<br>
+                    • <strong>Institutos/Universidades:</strong> Tecnología en Mecatrónica o Tecnología en Mecánica Automotriz (ECCI, ITM).
+                `;
+            }
+
+            // Inyectar datos
+            nombreRes.innerHTML = `¡Hola, ${nombre}!`;
+            tituloRes.innerHTML = recomendacionTitulo;
+            textoRes.innerHTML = recomendacionTexto;
+            dondeRes.innerHTML = opcionesEstudio;
+
+            // Mostrar caja
+            resultadoBox.style.display = "block";
+
+            // Scroll suave arriba
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
